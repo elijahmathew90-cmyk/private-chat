@@ -106,7 +106,7 @@ function adminLogin() {
     socket = io({ path: '/api/socket-io/socket.io', transports: ['websocket'], auth: { admin: $('pass').value } });
     socket.on('connect_error', e => {
       show('login');
-      $('loginError').textContent = e.message === 'slow' ? 'Too many attempts. Wait 15 minutes.' : ''Could not sign in: ' + e.message;
+      $('loginError').textContent = e.message === 'slow' ? 'Too many attempts. Wait 15 minutes.' : 'Could not sign in: ' + e.message;
     });
     socket.on('admin:state', s => {
       show('admin');
