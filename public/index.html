@@ -30,27 +30,16 @@ textarea{flex:1;resize:none;max-height:120px}
 </head>
 <body>
 <section id="join" class="card">
-  <h1>Request to join</h1>
-  <input id="name" maxlength="30" placeholder="Your display name" aria-label="Display name">
-  <button id="ask">Request to join</button>
-  <p id="joinError" role="alert"></p>
+  <h1>Join the chat</h1>
+  <input id="name" maxlength="30" placeholder="Your name" aria-label="Your name">
+  <button id="ask">Join</button>
 </section>
-<section id="wait" class="card" hidden><h1 id="status" role="status">Connecting…</h1><button id="again" hidden>Start over</button></section>
 <section id="chat" hidden>
-  <header id="online"></header>
+  <header id="online">Connecting…</header>
   <div id="list" class="list"></div>
   <button id="jump" hidden>New messages</button>
   <p id="sendError" role="alert" style="text-align:center"></p>
   <footer><textarea id="text" rows="1" maxlength="500" placeholder="Message" aria-label="Message"></textarea><button id="send">Send</button></footer>
-</section>
-<section id="login" class="card" hidden>
-  <h1>Admin</h1>
-  <input id="pass" type="password" placeholder="Admin password" aria-label="Admin password">
-  <button id="enter">Sign in</button><p id="loginError" role="alert"></p>
-</section>
-<section id="admin" class="card" style="justify-content:flex-start;overflow-y:auto" hidden>
-  <h2>Pending requests</h2><div id="pending" style="display:contents"></div>
-  <h2>Members</h2><div id="members" style="display:contents"></div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.min.js"></script>
 <script src="/app.js"></script>
