@@ -19,7 +19,7 @@ redis.on('error', console.error);
 sub.on('error', console.error);
 
 const server = http.createServer();
-const io = new Server(server, { maxHttpBufferSize: 8192, adapter: createAdapter(redis, sub) });
+const io = new Server(server, { path: '/api/socket-io/socket.io', maxHttpBufferSize: 8192, adapter: createAdapter(redis, sub) });
 
 const sha = s => crypto.createHash('sha256').update(s).digest();
 async function allow(key, max, seconds) {
