@@ -41,7 +41,7 @@ function connect(name) {
     const problems = { invalid: '', name: 'Enter a name of 1 to 30 characters.', slow: 'Too many requests. Try again later.' };
     if (!localStorage.getItem('token') || err.message === 'invalid') {
       localStorage.removeItem('token'); show('join');
-      $('joinError').textContent = problems[err.message] ?? 'Could not connect. Try again.';
+      $('joinError').textContent = problems[err.message] ?? ' connect. Try again.';
     }
     else if (!socket.active) setTimeout(() => socket.connect(), 10000);
   });
@@ -106,7 +106,7 @@ function adminLogin() {
     socket = io({ path: '/api/socket-io/socket.io', transports: ['websocket'], auth: { admin: $('pass').value } });
     socket.on('connect_error', e => {
       show('login');
-      $('loginError').textContent = e.message === 'slow' ? 'Too many attempts. Wait 15 minutes.' : 'Could not sign in. Check the password.';
+      $('loginError').textContent = e.message === 'slow' ? 'Too many attempts. Wait 15 minutes.' : ''Could not sign in: ' + e.message;
     });
     socket.on('admin:state', s => {
       show('admin');
